@@ -67,3 +67,6 @@ CREATE TABLE contacts (
 - **Validation**: add server-side validation in the `POST /api/contacts` handler.
 - **Auth**: protect the `GET` and `DELETE` routes with a middleware (e.g. JWT).
 - **Pagination**: add `LIMIT`/`OFFSET` to the `SELECT` query and handle it in the frontend.
+
+
+Updated hospital project in feature branch.
