@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Fundamentals and Basic Commands</title>
+</head>
+<body>
+
+    <h1>Docker Fundamentals and Basic Commands</h1>
+
+    <h2>What is Docker?</h2>
+    <p>
+        Docker is an open-source containerization platform that enables developers to package applications along with their dependencies into lightweight, portable containers. These containers can run consistently across different environments.
+    </p>
+
+    <h2>Why Docker?</h2>
+    <ul>
+        <li>Provides consistency across development, testing, and production environments.</li>
+        <li>Eliminates environment-related issues.</li>
+        <li>Lightweight compared to traditional Virtual Machines.</li>
+        <li>Simplifies application deployment and scaling.</li>
+        <li>Improves resource utilization and portability.</li>
+    </ul>
+
+    <h2>Containerization</h2>
+    <p>
+        Containerization is a method of packaging an application together with all its dependencies so that it can run reliably on any system. Docker uses containers to achieve this portability and consistency.
+    </p>
+
+    <h2>Containers vs Virtual Machines</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Containers</th>
+            <th>Virtual Machines</th>
+        </tr>
+        <tr>
+            <td>Lightweight</td>
+            <td>Heavier</td>
+        </tr>
+        <tr>
+            <td>Share host OS kernel</td>
+            <td>Require a separate Guest OS</td>
+        </tr>
+        <tr>
+            <td>Faster startup time</td>
+            <td>Slower startup time</td>
+        </tr>
+        <tr>
+            <td>Efficient resource usage</td>
+            <td>Consumes more resources</td>
+        </tr>
+    </table>
+
+    <h2>Docker Images</h2>
+    <p>
+        A Docker Image is a read-only template that contains the application code, runtime, libraries, and dependencies required to run an application.
+    </p>
+
+    <h2>Docker Containers</h2>
+    <p>
+        A Docker Container is a running instance of a Docker Image. Multiple containers can be created from the same image.
+    </p>
+
+    <h2>Docker Hub</h2>
+    <p>
+        Docker Hub is a cloud-based repository where Docker Images are stored, shared, and downloaded. Users can pull official images or publish their own images.
+    </p>
+
+    <h2>Basic Docker Commands</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Command</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>docker --version</td>
+            <td>Displays the installed Docker version.</td>
+        </tr>
+        <tr>
+            <td>docker info</td>
+            <td>Displays detailed Docker system information.</td>
+        </tr>
+        <tr>
+            <td>docker pull nginx</td>
+            <td>Downloads the Nginx image from Docker Hub.</td>
+        </tr>
+        <tr>
+            <td>docker images</td>
+            <td>Lists all locally available Docker images.</td>
+        </tr>
+        <tr>
+            <td>docker run</td>
+            <td>Creates and starts a container from an image.</td>
+        </tr>
+        <tr>
+            <td>docker ps</td>
+            <td>Shows running containers.</td>
+        </tr>
+        <tr>
+            <td>docker ps -a</td>
+            <td>Shows all containers including stopped ones.</td>
+        </tr>
+        <tr>
+            <td>docker stop</td>
+            <td>Stops a running container.</td>
+        </tr>
+        <tr>
+            <td>docker start</td>
+            <td>Starts a stopped container.</td>
+        </tr>
+        <tr>
+            <td>docker restart</td>
+            <td>Restarts a container.</td>
+        </tr>
+        <tr>
+            <td>docker rm</td>
+            <td>Removes a container.</td>
+        </tr>
+        <tr>
+            <td>docker rmi</td>
+            <td>Removes a Docker image.</td>
+        </tr>
+    </table>
+
+    <h2>Image vs Container</h2>
+    <p>
+        A Docker Image is a blueprint or template used to create containers, whereas a Docker Container is the running instance of that image.
+    </p>
+
+    <h2>Conclusion</h2>
+    <p>
+        Docker simplifies application deployment through containerization. It provides consistency, portability, and efficient resource utilization while making software development and deployment faster and more reliable.
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Form</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .page { max-width: 760px; margin: 0 auto; }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      border: 0.5px solid #e0ddd5;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title svg { flex-shrink: 0; }
+
+    /* ── Form ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+    label { font-size: 0.82rem; font-weight: 500; color: #555; }
+    label .req { color: #c0392b; margin-left: 2px; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #d8d5cc;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fafafa;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+    input:focus, textarea:focus {
+      border-color: #6259e8;
+      box-shadow: 0 0 0 3px rgba(98,89,232,0.12);
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.75rem;
+      background: #6259e8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover  { background: #4e47cc; }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled { background: #aaa; cursor: not-allowed; }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+    #toast.success { background: #1a7a4a; }
+    #toast.error   { background: #b82929; }
+
+    /* ── Table ── */
+    .table-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .badge {
+      background: #eeecfd;
+      color: #4e47cc;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #888;
+      border-bottom: 1px solid #eee;
+    }
+    td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 0.5px solid #f0ede6;
+      vertical-align: middle;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #faf9f6; }
+
+    .btn-del {
+      background: none;
+      border: 1px solid #e8c5c5;
+      color: #b82929;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.12s;
+    }
+    .btn-del:hover { background: #fff0f0; }
+
+    .empty {
+      text-align: center;
+      padding: 2rem;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .ts { font-size: 0.78rem; color: #999; }
+
+    @media (max-width: 540px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Contact Form → MySQL</h1>
+    <p class="subtitle">Entries are stored in a MySQL database and displayed below in real time.</p>
+
+    <!-- ── Form ── -->
+    <div class="card">
+      <div class="card-title">
+        <svg width="18" height="18" fill="none" stroke="#6259e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+        Submit a new entry
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="full_name">Full name <span class="req">*</span></label>
+          <input id="full_name" type="text" placeholder="Jane Smith" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email">Email address <span class="req">*</span></label>
+          <input id="email" type="email" placeholder="jane@example.com" autocomplete="email" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" placeholder="+1 555 000 0000" autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" type="text" placeholder="What's this about?" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Your message…"></textarea>
+      </div>
+
+      <button class="btn-submit" id="submit-btn" onclick="submitForm()">Save to database</button>
+    </div>
+
+    <!-- ── Entries table ── -->
+    <div class="card">
+      <div class="table-header">
+        <div class="card-title" style="margin-bottom:0;">
+          <svg width="18" height="18" fill="none" stroke="#6259e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+          Database entries
+        </div>
+        <span class="badge" id="count-badge">0 rows</span>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Subject</th>
+              <th>Submitted</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="entries-body">
+            <tr><td colspan="6" class="empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="alert" aria-live="polite"></div>
+
+  <script>
+    const API = '';   // same origin; update if backend runs elsewhere
+
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `show ${type}`;
+      setTimeout(() => t.className = '', 3000);
+    }
+
+    function fmtDate(iso) {
+      return new Date(iso).toLocaleString(undefined, {
+        month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    async function loadEntries() {
+      try {
+        const res  = await fetch(`${API}/api/contacts`);
+        const data = await res.json();
+        const body = document.getElementById('entries-body');
+        document.getElementById('count-badge').textContent =
+          `${data.length} row${data.length !== 1 ? 's' : ''}`;
+
+        if (!data.length) {
+          body.innerHTML = '<tr><td colspan="6" class="empty">No entries yet — submit the form above.</td></tr>';
+          return;
+        }
+
+        body.innerHTML = data.map(r => `
+          <tr>
+            <td title="${esc(r.full_name)}">${esc(r.full_name)}</td>
+            <td title="${esc(r.email)}">${esc(r.email)}</td>
+            <td>${esc(r.phone || '—')}</td>
+            <td title="${esc(r.subject || '')}">${esc(r.subject || '—')}</td>
+            <td class="ts">${fmtDate(r.created_at)}</td>
+            <td><button class="btn-del" onclick="deleteEntry(${r.id})">Delete</button></td>
+          </tr>`).join('');
+      } catch(e) {
+        document.getElementById('entries-body').innerHTML =
+          '<tr><td colspan="6" class="empty">⚠ Could not reach the server.</td></tr>';
+      }
+    }
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    async function submitForm() {
+      const btn = document.getElementById('submit-btn');
+      const payload = {
+        full_name: document.getElementById('full_name').value.trim(),
+        email:     document.getElementById('email').value.trim(),
+        phone:     document.getElementById('phone').value.trim(),
+        subject:   document.getElementById('subject').value.trim(),
+        message:   document.getElementById('message').value.trim(),
+      };
+
+      if (!payload.full_name || !payload.email) {
+        showToast('Name and email are required.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+
+      try {
+        const res  = await fetch(`${API}/api/contacts`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || 'Server error');
+
+        showToast('✓ Entry saved to MySQL!', 'success');
+        ['full_name','email','phone','subject','message'].forEach(id =>
+          document.getElementById(id).value = '');
+        loadEntries();
+      } catch(e) {
+        showToast(e.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save to database';
+      }
+    }
+
+    async function deleteEntry(id) {
+      if (!confirm('Delete this entry?')) return;
+      try {
+        await fetch(`${API}/api/contacts/${id}`, { method: 'DELETE' });
+        loadEntries();
+        showToast('Entry deleted.', 'success');
+      } catch(e) {
+        showToast('Delete failed.', 'error');
+      }
+    }
+
+    loadEntries();
+  </script>
+</body>
+</html>
