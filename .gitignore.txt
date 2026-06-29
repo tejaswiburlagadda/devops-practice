@@ -10,3 +10,19 @@
 # OS files
 .DS_Store
 Thumbs.db
+
+# Node modules
+node_modules/
+
+# Environment files
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
